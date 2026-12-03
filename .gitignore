@@ -1,0 +1,5 @@
+december_chart_inputs.csv
+scorer_results/
+__pycache__/
+.venv/
+data/
