@@ -1,4 +1,5 @@
 """Run with python -m unittest after placing the organizer inputs per README."""
+
 import unittest
 from pathlib import Path
 
@@ -18,8 +19,9 @@ class FreightTests(unittest.TestCase):
 
     def test_features_ignore_labels_and_quotes(self):
         altered = self.future.assign(posted_rate=-1, quote_signal=99, load_id="other")
-        pd.testing.assert_frame_equal(features(self.future, self.history),
-                                      features(altered, self.history))
+        pd.testing.assert_frame_equal(
+            features(self.future, self.history), features(altered, self.history)
+        )
 
     def test_training_only_imputation(self):
         x = self.future.assign(weight=np.nan, market_index=np.nan)
@@ -31,8 +33,8 @@ class FreightTests(unittest.TestCase):
 
     def test_unseen_city_and_row_order(self):
         x = self.future.assign(pickup="unseen")
-        a = predict(self.history, x)
-        b = predict(self.history, x.iloc[::-1])
+        a = predict(self.history, x, ["weighted", "tree", "ridge"])
+        b = predict(self.history, x.iloc[::-1], ["weighted", "tree", "ridge"])
         self.assertTrue(np.isfinite(a.to_numpy()).all())
         np.testing.assert_allclose(a, b.iloc[::-1])
 

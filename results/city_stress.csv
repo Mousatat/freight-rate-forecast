@@ -1,0 +1,3 @@
+scenario,cities,train_n,n,mae,rmse,bias,median_error,medae,tail_share
+known,Bakersfield|Indianapolis|Montgomery|Phoenix,38477,1470,168.160351,945.954977,-139.918009,-50.239341,53.609223,0.961435
+withheld,Bakersfield|Indianapolis|Montgomery|Phoenix,32705,1470,169.168899,947.621673,-137.310887,-46.131150,54.047182,0.961131

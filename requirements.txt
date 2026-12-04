@@ -4,3 +4,5 @@ numpy==2.4.6
 pandas==2.3.3
 scikit-learn==1.9.1
 scipy==1.17.1
+catboost==1.2.10
+reportlab==5.0.1

@@ -3,3 +3,5 @@ scorer_results/
 __pycache__/
 .venv/
 data/
+Freight-rates.pdf
+.ruff_cache/
